@@ -1,134 +1,207 @@
 // um menu completo de opções
 import React from "react";
 import { View, Text, StyleSheet, ListRenderItem, FlatList, Alert } from "react-native";
-import { Divider, List } from "react-native-paper";
+import { Divider, List, Badge } from "react-native-paper";
 import {} from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
+import { useAuth } from '../contexts/AuthContext';
 
-const menuOptions = [
-  {
-    titleSection: "",
-    options: [
-      {
-        title: "Carlos",
-        description: "carlos@duarte.app",
-        icon: "account",
-        screen: "Profile",
-      },
-    ],
-  },
-  {
-    titleSection: "Atalhos",
-    options: [
-      {
-        title: "Avaliação Física",
-        description: "Acesse sua avaliação física",
-        icon: "chart-bar",
-        screen: "PhysicalAssessment",
-      },
-      {
-        title: "Treinos",
-        description: "Acesse seus treinos",
-        icon: "dumbbell",
-        screen: "Workouts",
-      },
-      {
-        title: "Alimentação",
-        description: "Acesse seu plano alimentar",
-        icon: "food",
-        screen: "Nutrition",
-      },
-    ],
-  },
-  {
-    titleSection: "Configurações",
-    options: [
-      {
-        title: "Alterar Senha",
-        description: "Altere sua senha",
-        icon: "lock",
-        screen: "ChangePassword",
-      },
-      {
-        title: "Notificações",
-        description: "Gerencie suas notificações",
-        icon: "bell",
-        screen: "Notifications",
-      },
-    ],
-  },
-  {
-    titleSection: "Ajuda",
-    options: [
-      {
-        title: "FAQ",
-        description: "Perguntas frequentes",
-        icon: "help-circle",
-        screen: "FAQ",
-      },
-      {
-        title: "Suporte",
-        description: "Entre em contato com o suporte",
-        icon: "lifebuoy",
-        screen: "Support",
-      },
-    ],
-  },
-  {
-    titleSection: "Sobre",
-    options: [
-      {
-        title: "Versão do App",
-        description: "1.0.0",
-        icon: "information",
-        screen: "AppVersion",
-      },
-      {
-        title: "Termos de Uso",
-        description: "Leia nossos termos de uso",
-        icon: "file-document",
-        screen: "TermsOfUse",
-      },
-    ],
-  },
-  {
-    titleSection: "",
-    options: [
-      {
-        title: "Sair",
-        description: "Desconectar da sua conta",
-        icon: "logout",
-        screen: "Logout",
-      },
-    ],
-  },
-];
 const MenuScreens = () => {
-    const navigation = useNavigation();
-    const handleNavigation = (screen: string) => {
-        if(screen === 'Logout') {
-            Alert.alert(
-                "Sair",
-                "Você tem certeza que deseja sair?",
-                [
-                    {
-                        text: "Cancelar",
-                        style: "cancel"
-                    },
-                    {
-                        text: "Sair",
-                        onPress: () => {
-                            // Aqui você pode adicionar a lógica de logout
-                            console.log("Usuário saiu");
-                            // navigation.navigate('HomeScreen'); // Redireciona para a tela inicial
-                        }
-                    }
-                ]
-            );
-        }else{
-            navigation.navigate(screen);
-        }
-    };
+  const navigation = useNavigation();
+  const { user, logout } = useAuth();
+
+  const menuOptions = [
+    {
+      titleSection: "",
+      options: [
+        {
+          title: user?.name || "Usuário",
+          description: user?.email || "email@exemplo.com",
+          icon: "account",
+          screen: "Profile",
+          isAdmin: user?.isAdmin,
+        },
+      ],
+    },
+    {
+      titleSection: "Atalhos",
+      options: [
+        {
+          title: "Avaliação Física",
+          description: "Acesse sua avaliação física",
+          icon: "chart-bar",
+          screen: "PhysicalAssessment",
+        },
+        {
+          title: "Treinos",
+          description: "Acesse seus treinos",
+          icon: "dumbbell",
+          screen: "Workout",
+        },
+        {
+          title: "Relatórios",
+          description: "Acompanhe seu progresso",
+          icon: "chart-line",
+          screen: "Reports",
+        },
+      ],
+    },
+    {
+      titleSection: "Gerenciamento",
+      options: [
+        {
+          title: "Categorias",
+          description: "Gerencie as categorias de exercícios",
+          icon: "folder",
+          screen: "CategoryManagement",
+        },
+        {
+          title: "Exercícios",
+          description: "Adicione e edite exercícios",
+          icon: "dumbbell",
+          screen: "ExerciseManagement",
+        },
+        {
+          title: "Planos de Treino",
+          description: "Crie e gerencie seus planos",
+          icon: "clipboard-text",
+          screen: "TrainingPlanManagement",
+        },
+      ],
+    },
+    {
+      titleSection: "Configurações",
+      options: [
+        ...(user?.isAdmin ? [{
+          title: "Configurações do Sistema",
+          description: "Gerenciar usuários e dados do app",
+          icon: "cog",
+          screen: "Settings",
+        }] : []),
+        {
+          title: "Alterar Senha",
+          description: "Altere sua senha",
+          icon: "lock",
+          screen: "ChangePassword",
+        },
+        {
+          title: "Notificações",
+          description: "Gerencie suas notificações",
+          icon: "bell",
+          screen: "NotificationSettings",
+        },
+        {
+          title: "Tema",
+          description: "Altere o tema do aplicativo",
+          icon: "palette",
+          screen: "ThemeSettings",
+        },
+      ],
+    },
+    {
+      titleSection: "Ajuda",
+      options: [
+        {
+          title: "FAQ",
+          description: "Perguntas frequentes",
+          icon: "help-circle",
+          screen: "FAQ",
+        },
+        {
+          title: "Suporte",
+          description: "Entre em contato com o suporte",
+          icon: "lifebuoy",
+          screen: "Support",
+        },
+        {
+          title: "Tutorial",
+          description: "Como usar o aplicativo",
+          icon: "school",
+          screen: "Tutorial",
+        },
+      ],
+    },
+    {
+      titleSection: "Sobre",
+      options: [
+        {
+          title: "Versão do App",
+          description: "1.0.0",
+          icon: "information",
+          screen: "AppVersion",
+        },
+        {
+          title: "Termos de Uso",
+          description: "Leia nossos termos de uso",
+          icon: "file-document",
+          screen: "TermsOfUse",
+        },
+        {
+          title: "Política de Privacidade",
+          description: "Como protegemos seus dados",
+          icon: "shield-check",
+          screen: "PrivacyPolicy",
+        },
+      ],
+    },
+    {
+      titleSection: "",
+      options: [
+        {
+          title: "Exportar Dados",
+          description: "Faça backup dos seus dados",
+          icon: "export",
+          screen: "ExportData",
+        },
+        {
+          title: "Sair",
+          description: "Desconectar da sua conta",
+          icon: "logout",
+          screen: "Logout",
+        },
+      ],
+    },
+  ];
+
+  const handleNavigation = (screen: string) => {
+    if(screen === 'Logout') {
+      Alert.alert(
+        "Sair",
+        "Você tem certeza que deseja sair?",
+        [
+          {
+            text: "Cancelar",
+            style: "cancel"
+          },
+          {
+            text: "Sair",
+            onPress: async () => {
+              try {
+                await logout();
+                // O logout já fará a navegação automática
+              } catch (error) {
+                Alert.alert("Erro", "Erro ao fazer logout");
+              }
+            }
+          }
+        ]
+      );
+    } else if (screen === 'ExportData') {
+      Alert.alert(
+        "Exportar Dados",
+        "Esta funcionalidade estará disponível em breve.",
+        [{ text: "OK", style: "default" }]
+      );
+    } else if (['ChangePassword',  'ThemeSettings', 'FAQ', 'Support', 'Tutorial', 'AppVersion', 'TermsOfUse', 'PrivacyPolicy', ].includes(screen)) {
+      Alert.alert(
+        "Em Desenvolvimento",
+        "Esta funcionalidade estará disponível em breve.",
+        [{ text: "OK", style: "default" }]
+      );
+    } else {
+      (navigation as any).navigate(screen);
+    }
+  };
   const renderMenuItem: ListRenderItem<(typeof menuOptions)[0]> = ({
     item,
     index,
@@ -162,6 +235,7 @@ const MenuScreens = () => {
         data={menuOptions}
         renderItem={renderMenuItem}
         keyExtractor={(item, index) => index.toString()}
+        showsVerticalScrollIndicator={false}
         // contentContainerStyle={{ padding: 10 }}
       />
     </View>

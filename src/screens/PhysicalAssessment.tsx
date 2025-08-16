@@ -682,12 +682,14 @@ const styles = StyleSheet.create({
   },
   modalContainer: {
     padding: 16,
-    margin: 16,
+    // margin: 16,
     borderRadius: 12,
-    maxHeight: '80%',
+    // maxHeight: '80%',
+    flex: 1,
   },
   modalContent: {
     paddingBottom: 16,
+    flex: 1,
   },
   modalTitle: {
     fontWeight: 'bold',

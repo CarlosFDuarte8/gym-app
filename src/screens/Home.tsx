@@ -17,8 +17,14 @@ import {
   IconButton,
 } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from '@react-navigation/stack';
 
 import { treinningPlans, userWorkouts } from "../mocks/gym";
+import { useWorkout } from "../contexts/WorkoutContext";
+import MinimizedWorkoutCard from "../components/MinimizedWorkoutCard";
+import { AppStackParamList } from "../navigation/app.navigation";
+
+type HomeNavigationProp = StackNavigationProp<AppStackParamList, 'HomeScreen'>;
 
 // Tipagens
 type Exercise = {
@@ -180,9 +186,10 @@ const DayItem: React.FC<{
 };
 
 export const HomeScreen: React.FC = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<HomeNavigationProp>();
   const { colors } = useTheme();
   const [selectedDay, setSelectedDay] = useState<string>(getCurrentDay());
+  const { currentWorkout } = useWorkout();
 
   // Dias da semana para navegação
   const daysOfWeek = [
@@ -223,6 +230,21 @@ export const HomeScreen: React.FC = () => {
         </Text>
       </View>
 
+      {/* Cartão de treino minimizado */}
+      {currentWorkout && currentWorkout.status === 'minimized' && (
+        <View style={styles.minimizedCardContainer}>
+          <MinimizedWorkoutCard 
+            onResume={() => {
+              // Encontrar o plano correspondente
+              const plan = treinningPlans.find(p => p.treinningPlanId === currentWorkout.planId);
+              if (plan) {
+                navigation.navigate('WorkoutDetail', { plan });
+              }
+            }}
+          />
+        </View>
+      )}
+
       {/* Seletor de dias horizontal */}
       <ScrollView
         horizontal
@@ -251,7 +273,7 @@ export const HomeScreen: React.FC = () => {
             renderItem={({ item }) => (
               <WorkoutCard
                 plan={item}
-                onPress={() => navigation.navigate("Detail", { plan: item })}
+                onPress={() => navigation.navigate("TrainingPlanDetail", { planId: item.treinningPlanId })}
                 onStartWorkout={handleStartWorkout}
               />
             )}
@@ -274,7 +296,7 @@ export const HomeScreen: React.FC = () => {
             </Text>
             <Button
               mode="contained"
-              onPress={() => navigation.navigate("Plans")}
+              onPress={() => navigation.navigate("TrainingPlanManagement")}
               style={styles.browseButton}
               contentStyle={styles.browseButtonContent}
             >
@@ -296,7 +318,7 @@ export const HomeScreen: React.FC = () => {
           </Text>
           <IconButton
             icon="chevron-right"
-            onPress={() => navigation.navigate("History")}
+            onPress={() => navigation.navigate("Reports")}
           />
         </View>
 
@@ -457,6 +479,10 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginTop: 16,
     opacity: 0.6,
+  },
+  minimizedCardContainer: {
+    paddingHorizontal: 16,
+    paddingBottom: 8,
   },
 });
 

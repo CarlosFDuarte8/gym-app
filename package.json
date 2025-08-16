@@ -1,11 +1,18 @@
 {
-  "license": "0BSD",
+  "name": "my-gym-app",
+  "version": "1.0.0",
   "main": "index.ts",
+  "description": "Aplicativo completo para gerenciamento de academia e treinos",
+  "author": "Carlos Duarte",
+  "license": "MIT",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "eject": "expo eject",
+    "test": "jest",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx"
   },
   "dependencies": {
     "@expo/vector-icons": "^14.1.0",
@@ -19,21 +26,86 @@
     "@react-navigation/native": "^7.1.14",
     "@react-navigation/native-stack": "^7.3.21",
     "@react-navigation/stack": "^7.4.2",
+    "date-fns": "^4.1.0",
     "expo": "~53.0.20",
+    "expo-av": "~15.1.7",
+    "expo-camera": "~16.1.11",
+    "expo-constants": "~17.1.7",
+    "expo-device": "^7.1.4",
+    "expo-haptics": "~14.1.4",
+    "expo-image-picker": "~16.1.4",
     "expo-linear-gradient": "~14.1.5",
+    "expo-media-library": "~17.1.7",
+    "expo-notifications": "~0.31.4",
+    "expo-splash-screen": "~0.30.10",
     "expo-status-bar": "~2.2.3",
+    "lodash": "^4.17.21",
     "react": "19.0.0",
     "react-native": "0.79.5",
+    "react-native-animatable": "^1.4.0",
+    "react-native-calendars": "^1.1309.0",
+    "react-native-chart-kit": "^6.12.0",
     "react-native-gesture-handler": "~2.24.0",
+    "react-native-keyboard-aware-scroll-view": "^0.9.5",
+    "react-native-modal": "^13.0.1",
     "react-native-paper": "^5.14.5",
     "react-native-paper-dates": "^0.22.47",
+    "react-native-progress": "^5.0.1",
     "react-native-safe-area-context": "5.4.0",
-    "react-native-screens": "~4.11.1"
+    "react-native-screens": "~4.11.1",
+    "react-native-svg": "15.11.2"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
+    "@jest/core": "^29.7.0",
+    "@testing-library/jest-native": "^5.4.3",
+    "@testing-library/react-native": "^12.8.1",
+    "@types/lodash": "^4.17.12",
     "@types/react": "~19.0.10",
+    "@types/react-native-vector-icons": "^6.4.18",
+    "@typescript-eslint/eslint-plugin": "^8.38.0",
+    "@typescript-eslint/parser": "^8.8.1",
+    "babel-jest": "^29.7.0",
+    "eslint": "^8.57.1",
+    "eslint-config-expo": "~9.2.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.3.3",
+    "react-test-renderer": "19.0.0",
     "typescript": "~5.8.3"
   },
+  "jest": {
+    "preset": "react-native",
+    "setupFilesAfterEnv": [
+      "@testing-library/jest-native/extend-expect"
+    ],
+    "transformIgnorePatterns": [
+      "node_modules/(?!(react-native|@react-native|expo|@expo|react-navigation|@react-navigation)/)"
+    ]
+  },
+  "eslintConfig": {
+    "extends": [
+      "expo"
+    ],
+    "rules": {
+      "react-hooks/exhaustive-deps": "warn",
+      "@typescript-eslint/no-unused-vars": "warn"
+    }
+  },
+  "prettier": {
+    "semi": true,
+    "singleQuote": true,
+    "tabWidth": 2,
+    "trailingComma": "es5"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "gym",
+    "fitness",
+    "workout",
+    "exercise",
+    "health",
+    "training"
+  ],
   "private": true
 }
